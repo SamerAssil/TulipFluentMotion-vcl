@@ -2,14 +2,16 @@
 
 A standalone, zero-dependency, declarative fluent animation & physics library for **Delphi VCL**.
 
-Built with a **DwmFlush VSync engine** (0% CPU when idle, synced to 60/120/144Hz monitors with automatic `TTimer` fallback), **SwiftUI-compatible Spring Physics**, **31 mathematical easing curves**, and **zero component dropping**.
+Built with a **DwmFlush VSync engine** (synced to monitor refresh rate with automatic `TTimer` fallback), **SwiftUI-compatible Spring Physics**, **31 mathematical easing curves**, and **zero component dropping**.
+
+> Full API reference & guide: **[DOCUMENTATION.md](DOCUMENTATION.md)**
 
 ---
 
 ## Features
 
 - **Zero Component Dropping:** No design-time components required — animate any VCL `TControl` or `TCustomForm` directly in code via `.Motion` or instant one-liners.
-- **DwmFlush VSync Heartbeat:** Smooth 60/120/144Hz monitor-synchronized animation loop with **0% CPU usage when idle** and automatic `TTimer` fallback.
+- **DwmFlush VSync Heartbeat:** Smooth monitor-synchronized animation loop with automatic `TTimer` fallback, suspending its tick loop when no animations are active.
 - **SwiftUI-Parity Spring Physics:** Pre-tuned presets (`TFluentSpring.Smooth`, `Bouncy`, `Snappy`, `Interactive`) plus custom spring parameters (`Response`, `DampingFraction`, `Mass`).
 - **31 Easing Curves:** Full mathematical easing suite (`TFluentEase`).
 - **Parallel & Sequential Phases:** Chained effects in a phase run in parallel; `.&Then` starts the next sequential phase.
