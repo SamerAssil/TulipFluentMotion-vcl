@@ -21,6 +21,11 @@ uses
   Vcl.ExtCtrls,
   Tulip.FluentMotion.VCL.Interfaces;
 
+const
+  { Runtime BPL / API compatibility level (Major*10000 + Minor*100 + Patch).
+    10001 = v1.0.1+ (shared runtime BPL + TFluentVCLWinVSyncThread startup fix). }
+  TULIP_FLUENT_MOTION_VCL_API_VERSION = 10001;
+
 type
   TFluentMotionEngine = class;
 
@@ -77,6 +82,8 @@ type
     property TimeScale: Single read FTimeScale write FTimeScale;
     property UseVSync: Boolean read FUseVSync write SetUseVSync;
   end;
+
+function TulipFluentMotionVCL_GetApiVersion: Integer; stdcall;
 
 implementation
 
@@ -353,6 +360,14 @@ begin
   if FActiveDrivers.Count = 0 then
     StopHeartbeat;
 end;
+
+function TulipFluentMotionVCL_GetApiVersion: Integer; stdcall;
+begin
+  Result := TULIP_FLUENT_MOTION_VCL_API_VERSION;
+end;
+
+exports
+  TulipFluentMotionVCL_GetApiVersion;
 
 initialization
 
