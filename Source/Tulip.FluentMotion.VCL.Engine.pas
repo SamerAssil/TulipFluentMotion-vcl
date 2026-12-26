@@ -87,12 +87,11 @@ uses
 
 constructor TFluentVCLWinVSyncThread.Create(const AEngine: TFluentMotionEngine);
 begin
-  inherited Create(True);
+  inherited Create(False);
   FreeOnTerminate := False;
   FEngine := AEngine;
   FActive := 0;
   FWakeEvent := TEvent.Create(nil, True, False, '');
-  Start;
 end;
 
 destructor TFluentVCLWinVSyncThread.Destroy;
