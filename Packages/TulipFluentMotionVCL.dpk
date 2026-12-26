@@ -1,0 +1,55 @@
+package TulipFluentMotionVCL;
+
+{$R *.res}
+{$IFDEF IMPLICITBUILDING This IFDEF should not be used by users}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO OFF}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION OFF}
+{$OVERFLOWCHECKS ON}
+{$RANGECHECKS ON}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES ON}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DEFINE DEBUG}
+{$ENDIF IMPLICITBUILDING}
+{$DESCRIPTION 'TulipFluentMotion VCL Runtime'}
+{$LIBSUFFIX AUTO}
+{$RUNONLY}
+{$IMPLICITBUILD OFF}
+
+requires
+  rtl,
+  vcl;
+
+contains
+  Tulip.FluentMotion.VCL in '..\Source\Tulip.FluentMotion.VCL.pas',
+  Tulip.FluentMotion.VCL.Types in '..\Source\Tulip.FluentMotion.VCL.Types.pas',
+  Tulip.FluentMotion.VCL.Interfaces in '..\Source\Tulip.FluentMotion.VCL.Interfaces.pas',
+  Tulip.FluentMotion.VCL.Engine in '..\Source\Tulip.FluentMotion.VCL.Engine.pas',
+  Tulip.FluentMotion.VCL.Phase in '..\Source\Tulip.FluentMotion.VCL.Phase.pas',
+  Tulip.FluentMotion.VCL.Driver in '..\Source\Tulip.FluentMotion.VCL.Driver.pas',
+  Tulip.FluentMotion.VCL.FormDriver in '..\Source\Tulip.FluentMotion.VCL.FormDriver.pas',
+  Tulip.FluentMotion.VCL.Builder in '..\Source\Tulip.FluentMotion.VCL.Builder.pas',
+  Tulip.FluentMotion.VCL.Helper in '..\Source\Tulip.FluentMotion.VCL.Helper.pas',
+  Tulip.FluentMotion.VCL.Effect.Base in '..\Source\Effects\Tulip.FluentMotion.VCL.Effect.Base.pas',
+  Tulip.FluentMotion.VCL.Effect.ColorTransition in '..\Source\Effects\Tulip.FluentMotion.VCL.Effect.ColorTransition.pas',
+  Tulip.FluentMotion.VCL.Effect.Resize in '..\Source\Effects\Tulip.FluentMotion.VCL.Effect.Resize.pas',
+  Tulip.FluentMotion.VCL.Effect.Shake in '..\Source\Effects\Tulip.FluentMotion.VCL.Effect.Shake.pas',
+  Tulip.FluentMotion.VCL.Effect.Transition in '..\Source\Effects\Tulip.FluentMotion.VCL.Effect.Transition.pas',
+  Tulip.FluentMotion.VCL.Effect.Translate in '..\Source\Effects\Tulip.FluentMotion.VCL.Effect.Translate.pas',
+  Tulip.FluentMotion.VCL.Effect.Wait in '..\Source\Effects\Tulip.FluentMotion.VCL.Effect.Wait.pas';
+
+end.

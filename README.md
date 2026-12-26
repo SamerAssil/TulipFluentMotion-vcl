@@ -67,8 +67,30 @@ FormDialog.FormFadeIn(220);
 FormDialog.FormShake(10, 320);
 ```
 
-### Clean Shutdown in Design-Time Packages (BPL)
-If used inside a RAD Studio IDE plugin (`{$DESIGNONLY}`), call `TFluentMotionEngine.Shutdown;` in your package's `finalization` / `Unregister` routine so the VSync thread exits cleanly on BPL unload.
+### Shared Runtime Package (`BPL`) for IDE Plugins & Multi-Package Apps
+
+When multiple Delphi IDE plugins (e.g., `TulipAwesomeIDE`, `TulipErrorInline`) or modular apps share **TulipFluentMotion-VCL**, build it once as a shared **Runtime-only package** so all packages reference the same units without duplicate-unit conflicts (`Cannot load package ... contains unit ...`):
+
+1. **Build the Runtime Package** (`Win32` and/or `Win64`, `Debug` or `Release`):
+   - In RAD Studio: open `Packages\TulipFluentMotionVCL.dproj` and run **Build**.
+   - Or via `msbuild` (from a RAD Studio Command Prompt):
+     ```bat
+     msbuild Packages\TulipFluentMotionVCL.dproj /t:Build /p:Config=Release /p:Platform=Win32
+     msbuild Packages\TulipFluentMotionVCL.dproj /t:Build /p:Config=Release /p:Platform=Win64
+     ```
+   - `{$LIBSUFFIX AUTO}` automatically appends the Delphi version suffix to the output `.bpl` (e.g., `TulipFluentMotionVCL370.bpl`) while keeping the package reference name constant (`TulipFluentMotionVCL`).
+
+2. **Reference in Other Packages:**
+   Add `TulipFluentMotionVCL` to your plugin or package `requires` clause instead of compiling the `Source\*.pas` units directly:
+   ```pascal
+   requires
+     rtl,
+     vcl,
+     TulipFluentMotionVCL;
+   ```
+
+3. **Shared Lifecycle Safety:**
+   `TFluentMotionEngine` is shared safely across all loaded plugins in the same process (`bds.exe`). Teardown and VSync thread shutdown run automatically in `finalization` when the last dependent package unloads (manual `TFluentMotionEngine.Shutdown` calls are safe no-ops while other plugins still have active animations).
 
 ---
 

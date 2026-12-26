@@ -44,6 +44,7 @@ type
   private
     class var FInstance: TFluentMotionEngine;
     class var FIsTerminated: Boolean;
+    class procedure FinalizeEngine;
   private
     FActiveDrivers: TList<IMotionDriver>;
     FTickSnapshot: TArray<IMotionDriver>;
@@ -86,11 +87,12 @@ uses
 
 constructor TFluentVCLWinVSyncThread.Create(const AEngine: TFluentMotionEngine);
 begin
-  inherited Create(False);
+  inherited Create(True);
   FreeOnTerminate := False;
   FEngine := AEngine;
   FActive := 0;
   FWakeEvent := TEvent.Create(nil, True, False, '');
+  Start;
 end;
 
 destructor TFluentVCLWinVSyncThread.Destroy;
@@ -189,6 +191,7 @@ begin
   FIsDestroying := True;
   StopHeartbeat;
   FreeAndNil(FVSyncThread);
+  TThread.RemoveQueuedEvents(nil, OnVSyncWakeup);
   FreeAndNil(FTimer);
   FreeAndNil(FActiveDrivers);
   FTickSnapshot := nil;
@@ -206,6 +209,16 @@ begin
 end;
 
 class procedure TFluentMotionEngine.Shutdown;
+begin
+  // Safe for shared runtime BPLs: when multiple IDE plugins share this package,
+  // a single plugin calling Shutdown must not terminate active animations owned
+  // by other plugins or permanently block future Instance calls. Unconditional
+  // teardown runs in FinalizeEngine when the BPL itself is unloaded.
+  if Assigned(FInstance) and (FInstance.ActiveDriverCount = 0) then
+    FreeAndNil(FInstance);
+end;
+
+class procedure TFluentMotionEngine.FinalizeEngine;
 begin
   FIsTerminated := True;
   FreeAndNil(FInstance);
@@ -284,11 +297,15 @@ end;
 procedure TFluentMotionEngine.OnVSyncWakeup;
 begin
   TInterlocked.Exchange(FVSyncQueued, 0);
+  if FIsDestroying then
+    Exit;
   ProcessFrame;
 end;
 
 procedure TFluentMotionEngine.OnTimerTick(Sender: TObject);
 begin
+  if FIsDestroying then
+    Exit;
   ProcessFrame;
 end;
 
@@ -341,6 +358,6 @@ end;
 initialization
 
 finalization
-  TFluentMotionEngine.Shutdown;
+  TFluentMotionEngine.FinalizeEngine;
 
 end.
