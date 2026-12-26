@@ -1,4 +1,7 @@
-# TulipFluentMotion-VCL (CE)
+# TulipFluentMotion-VCL (CE) `v1.0.1`
+
+[![Version](https://img.shields.io/badge/Version-1.0.1-FF6F00)](https://github.com/SamerAssil/TulipFluentMotion-vcl/releases)
+[![License: MPL 2.0](https://img.shields.io/badge/License-MPL%202.0-brightgreen.svg)](LICENSE)
 
 A standalone, zero-dependency, declarative fluent animation & physics library for **Delphi VCL**.
 
@@ -68,6 +71,9 @@ FormDialog.FormShake(10, 320);
 ```
 
 ### Shared Runtime Package (`BPL`) for IDE Plugins & Multi-Package Apps
+
+> [!IMPORTANT]
+> **Minimum Version for IDE Plugins (`>= v1.0.1`):** Delphi IDE plugins such as **TulipAwesomeIDE** and **Tulip Error Inline** require **TulipFluentMotion-VCL `v1.0.1` or newer** (which includes the shared `TulipFluentMotionVCL` runtime package and the `TFluentVCLWinVSyncThread` startup fix). If you already have an older copy installed, run `git pull` (or download `v1.0.1+`) and **rebuild `Packages\TulipFluentMotionVCL.dproj`** before building or loading dependent plugins.
 
 When multiple Delphi IDE plugins (e.g., `TulipAwesomeIDE`, `TulipErrorInline`) or modular apps share **TulipFluentMotion-VCL**, build it once as a shared **Runtime-only package** so all packages reference the same units without duplicate-unit conflicts (`Cannot load package ... contains unit ...`):
 
